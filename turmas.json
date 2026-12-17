@@ -1,81 +1,200 @@
 {
   "semestre": "2026/2",
-  "componentes": [
+  "salas": [
     {
-      "id": "instalacoes-eletricas",
-      "nome": "Instalações Elétricas",
-      "descricao": "Circuitos, previsão de carga, simbologia, dimensionamento de condutores e disjuntores e projeto elétrico predial (NBR 5410).",
-      "capa": "planta",
-      "legenda": "projeto elétrico predial",
+      "id": "ie-regular",
+      "sigla": "IE",
+      "nome": "Turmas regulares",
+      "turmas": "Subsequente e PROEJA",
+      "componente": "Instalações Elétricas · Subsequente e PROEJA",
+      "titulo": "Projeto elétrico predial, da previsão de carga ao quadro de distribuição",
+      "fatos": [
+        [
+          "Subsequente e PROEJA",
+          "as duas turmas regulares, sem avaliação no portal"
+        ],
+        [
+          "Materiais por aula",
+          "slides, notas e listas em cada encontro"
+        ],
+        [
+          "Entrega final pelo site",
+          "projeto completo em arquivo"
+        ]
+      ],
+      "foto": "img/laboratorio.jpg",
+      "url": "https://script.google.com/macros/s/AKfycbwydTSFZZlu9bPCGecrYNS2hqeXtiT1-S_HKUPROcdbbwEDkrZ5qfWTSORucXjT8-c/exec",
       "plano": {
         "id": "subsequente",
         "rotulo": "Subsequente 2026/2"
-      },
-      "salas": [
-        {
-          "nome": "Turmas regulares",
-          "turmas": "Subsequente e PROEJA",
-          "url": "https://script.google.com/macros/s/AKfycbwydTSFZZlu9bPCGecrYNS2hqeXtiT1-S_HKUPROcdbbwEDkrZ5qfWTSORucXjT8-c/exec"
-        },
-        {
-          "nome": "Dependência",
-          "turmas": "Subsequente e PROEJA",
-          "url": "https://script.google.com/macros/s/AKfycbzc57SqtVKr8mdeoddKq8lTiefV2sx3b2z3lZPBZllXoWO3MuST8zN6sLehc0MbFhTxyw/exec"
-        }
-      ]
+      }
+    },
+    {
+      "id": "ie-dependencia",
+      "sigla": "IE",
+      "nome": "Dependência",
+      "turmas": "Subsequente e PROEJA",
+      "componente": "Instalações Elétricas · Subsequente e PROEJA",
+      "titulo": "Dependência com avaliações e entregas acompanhadas pelo portal",
+      "fatos": [
+        [
+          "Subsequente e PROEJA",
+          "alunos em dependência nas duas turmas"
+        ],
+        [
+          "Avaliações no portal",
+          "provas e entregas parciais"
+        ],
+        [
+          "Prancheta pessoal",
+          "pendências e próximos encontros"
+        ]
+      ],
+      "foto": "img/sala-de-aula.jpg",
+      "url": "https://script.google.com/macros/s/AKfycbzc57SqtVKr8mdeoddKq8lTiefV2sx3b2z3lZPBZllXoWO3MuST8zN6sLehc0MbFhTxyw/exec",
+      "plano": {
+        "id": "subsequente",
+        "rotulo": "Subsequente 2026/2"
+      }
     },
     {
       "id": "fotovoltaico",
+      "sigla": "FV",
       "nome": "Fotovoltaico",
-      "descricao": "Instalações fotovoltaicas prediais: dimensionamento, projeto de sistemas conectados à rede, pedido de conexão e sistemas híbridos.",
-      "capa": "solar",
-      "legenda": "sistema conectado à rede",
+      "turmas": "Curso FIC",
+      "componente": "Fotovoltaico · Curso FIC",
+      "titulo": "Sistemas fotovoltaicos conectados à rede, do dimensionamento ao pedido de conexão",
+      "fatos": [
+        [
+          "Curso FIC",
+          "instalações fotovoltaicas prediais"
+        ],
+        [
+          "Sistemas híbridos",
+          "dimensionamento e projeto"
+        ],
+        [
+          "Material atual",
+          "no acervo, enquanto a sala é preparada"
+        ]
+      ],
+      "foto": "img/fotovoltaico.jpg",
+      "material": "https://sites.google.com/view/eng-sustentavel/ifb/instala%C3%A7%C3%B5es-fotovoltaicas-prediais",
       "plano": {
         "id": "fotovoltaico",
         "rotulo": "FIC 2026/2"
-      },
-      "salas": [
-        {
-          "nome": "Curso FIC",
-          "turmas": "Sala em preparação",
-          "material": "https://sites.google.com/view/eng-sustentavel/ifb/instala%C3%A7%C3%B5es-fotovoltaicas-prediais"
-        }
-      ]
+      }
     },
     {
       "id": "projeto-integrador",
+      "sigla": "PI",
       "nome": "Projeto Integrador",
-      "descricao": "PROEJA 5: conversão de edificações ociosas em habitação de interesse social.",
-      "capa": "fachada",
-      "legenda": "edificação ociosa",
+      "turmas": "PROEJA — Módulo 5",
+      "componente": "Projeto Integrador · PROEJA 5",
+      "titulo": "Conversão de edificações ociosas em habitação de interesse social",
+      "fatos": [
+        [
+          "PROEJA — Módulo 5",
+          "Edificações"
+        ],
+        [
+          "Projeto de semestre",
+          "do levantamento à proposta"
+        ],
+        [
+          "Material atual",
+          "no acervo, enquanto a sala é preparada"
+        ]
+      ],
+      "cena": "fachada",
+      "material": "https://sites.google.com/view/eng-sustentavel/ifb/proeja-5-projeto-integrador",
       "plano": {
         "id": "proeja-pi5",
         "rotulo": "PROEJA PI5 2026/2"
-      },
-      "salas": [
-        {
-          "nome": "PROEJA — Módulo 5",
-          "turmas": "Sala em preparação",
-          "material": "https://sites.google.com/view/eng-sustentavel/ifb/proeja-5-projeto-integrador"
-        }
-      ]
+      }
+    }
+  ],
+  "ferramentas": [
+    {
+      "id": "projetar",
+      "sigla": "PJ",
+      "nome": "Projetar",
+      "componente": "App · versão do aluno",
+      "status": "Disponível",
+      "titulo": "Desenhe o projeto elétrico sobre a planta, direto no navegador",
+      "fatos": [
+        [
+          "Planta DWG/DXF",
+          "abra a arquitetura e posicione os pontos"
+        ],
+        [
+          "Eletrodutos e circuitos",
+          "trace e monte o quadro de cargas"
+        ],
+        [
+          "Arquivo do projeto",
+          "salvo no seu computador"
+        ]
+      ],
+      "cena": "croqui",
+      "url": "https://projetar.ifbeletrica.com.br/",
+      "botao": "Abrir app"
+    },
+    {
+      "id": "planos",
+      "sigla": "PE",
+      "nome": "Planos de ensino",
+      "componente": "Planos de ensino",
+      "status": "Atualizado a cada semestre",
+      "titulo": "Ementa, cronograma e avaliações de cada componente",
+      "fatos": [
+        [
+          "Subsequente",
+          "Instalações Elétricas"
+        ],
+        [
+          "FIC",
+          "Instalações fotovoltaicas"
+        ],
+        [
+          "PROEJA",
+          "Projeto Integrador 5"
+        ]
+      ],
+      "cena": "papel",
+      "url": "https://lfllira.github.io/PE_IFB/",
+      "botao": "Ver planos"
+    },
+    {
+      "id": "acervo",
+      "sigla": "AC",
+      "nome": "Acervo",
+      "componente": "Acervo das turmas anteriores",
+      "status": "Somente consulta",
+      "titulo": "Materiais das turmas anteriores, no site antigo",
+      "fatos": [
+        [
+          "Google Sites",
+          "Engenharia Sustentável"
+        ],
+        [
+          "Aulas e listas",
+          "semestres anteriores"
+        ],
+        [
+          "Sem login",
+          "acesso livre"
+        ]
+      ],
+      "cena": "acervo",
+      "url": "https://sites.google.com/view/eng-sustentavel/ifb",
+      "botao": "Abrir acervo",
+      "secundario": true
     }
   ],
   "links": {
     "planos": "https://lfllira.github.io/PE_IFB/",
     "acervo": "https://sites.google.com/view/eng-sustentavel/ifb",
     "contato": "lucas.lira@ifb.edu.br"
-  },
-  "ferramentas": [
-    {
-      "id": "projetar",
-      "nome": "Projetar",
-      "descricao": "App de projeto elétrico didático: abra a planta (DWG/DXF), posicione pontos e comandos, trace eletrodutos e monte o quadro de cargas. O projeto fica salvo em arquivo no seu computador.",
-      "capa": "croqui",
-      "legenda": "projeto elétrico didático",
-      "acesso": "Versão do aluno",
-      "detalhe": "Funciona no navegador do computador",
-      "url": "https://projetar.ifbeletrica.com.br/"
-    }
-  ]
+  }
 }

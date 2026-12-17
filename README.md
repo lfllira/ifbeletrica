@@ -5,19 +5,22 @@ Página estática (GitHub Pages). Cada sala é um site LMS próprio (Apps Script
 planilha-modelo e pelo procedimento `NOVA_TURMA.md` do repositório `lfllira/lms-ifb`.
 
 ## Arquivos
-- `index.html` — a página (visual "prancheta": quadriculado, folhas, polaroides, rotuladora).
-- `turmas.json` — componentes, salas e links. **É o único arquivo editado no dia a dia.**
+- `index.html` — a página (versão "arrojada": barras que se abrem, cores do IFB, fundo off-white).
+- `turmas.json` — salas, ferramentas e links. **É o único arquivo editado no dia a dia.**
+- `img/` — fotos de fundo das barras (JPEG até 1600 px de largura).
 
 ## Como atualizar `turmas.json`
-- **Nova sala:** acrescentar em `salas` do componente `{ "nome", "turmas", "url" }`, com a URL `/exec` da implantação ativa da sala.
-- **Sala em preparação:** sem `url`; use `material` com o link do conteúdo atual. A folha fica em preto e branco.
-- **Turma encerrada:** retirar a sala da lista (o acervo continua no link do rodapé).
+- **Sala** (`salas`): `id`, `sigla` (2 letras), `nome`, `turmas`, `componente` (etiqueta da barra aberta),
+  `titulo`, `fatos` (até 4 pares `["destaque", "texto"]`), `foto` (`img/arquivo.jpg`) ou `cena`
+  (`fachada`, `croqui`, `papel`, `acervo`), `plano` `{ "id", "rotulo" }` e o destino:
+  - **sala aberta:** `url` com a URL `/exec` da implantação ativa (botão "Entrar na sala");
+  - **sala em preparação:** sem `url`; `material` com o link do conteúdo atual (botão "Material atual").
+- **Ferramenta** (`ferramentas`): mesmos campos, mais `status`, `url` e `botao`; `secundario: true` deixa o botão vazado.
+- **Turma encerrada:** retirar a sala da lista (o acervo continua no rodapé).
 - **Novo semestre:** trocar `semestre` e o `rotulo` do plano. O `plano.id` é o código do curso em
   `lfllira.github.io/PE_IFB` e não muda entre semestres; o link abre `…/PE_IFB/#<id>`.
-- Só são aceitos links `https://`.
+- A primeira sala da lista abre aberta. Só são aceitos links `https://` e fotos dentro de `img/`.
+- Fotos com alunos só com autorização de uso de imagem.
 
 ## Domínio
 `ifbeletrica.com.br` aponta para o GitHub Pages deste repositório (arquivo `CNAME` e DNS no registro do domínio).
-
-## Ferramentas
-Apps de apoio às aulas ficam na lista `ferramentas` de `turmas.json` (nome, descricao, capa, legenda, acesso, detalhe, url). Só links https são exibidos; sem ferramentas válidas, a seção fica oculta.
