@@ -18,3 +18,6 @@ planilha-modelo e pelo procedimento `NOVA_TURMA.md` do repositório `lfllira/lms
 
 ## Domínio
 `ifbeletrica.com.br` aponta para o GitHub Pages deste repositório (arquivo `CNAME` e DNS no registro do domínio).
+
+## Ferramentas
+Apps de apoio às aulas ficam na lista `ferramentas` de `turmas.json` (nome, descricao, capa, legenda, acesso, detalhe, url). Só links https são exibidos; sem ferramentas válidas, a seção fica oculta.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IFB Elétrica — Aulas do Prof. Lucas Lira</title>
+<title>IFB Elétrica — Salas de aula e ferramentas</title>
 <meta name="description" content="Salas de aula on-line do Prof. Lucas Lira (IFB Campus Samambaia): Instalações Elétricas, Fotovoltaico e Projeto Integrador.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23237A33'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,6 +45,7 @@ a{color:var(--green)}a:hover{color:var(--ink2)}
 .postit .fita{left:38px;transform:rotate(-4deg)}
 .postit h2{margin:0 0 8px;font-size:16px}.postit p{margin:0;font-size:14px;line-height:1.55}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.grid.ferr{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 /* componentes */
 h2.sec{margin:0 0 30px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px 28px;align-items:start}
@@ -61,6 +62,7 @@ h2.sec{margin:0 0 30px}
 .polaroid figcaption{position:absolute;bottom:8px;left:11px;font-family:"Geist Mono",monospace;font-size:12px;color:var(--muted)}
 .foto.planta{background:repeating-linear-gradient(0deg,rgba(255,255,255,.22) 0 1px,transparent 1px 18px),repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1px,transparent 1px 18px),linear-gradient(90deg,transparent 30%,#F4F1EA 30% 32%,transparent 32% 64%,#F4F1EA 64% 66%,transparent 66%),linear-gradient(0deg,transparent 48%,#F4F1EA 48% 51%,transparent 51%),linear-gradient(160deg,#5D86A6,#22405A)}
 .foto.solar{background:radial-gradient(circle at 80% 24%,#FFF6D8 0 8%,#F6C443 8.5% 10%,transparent 11%),repeating-linear-gradient(0deg,rgba(255,255,255,.55) 0 1px,transparent 1px 15px),repeating-linear-gradient(90deg,#1E2C3E 0 28px,#C9D3DC 28px 31px),linear-gradient(#7FA6C4,#DCE6EC);background-size:100% 100%,100% 48%,100% 48%,100% 100%;background-position:0 0,0 100%,0 100%,0 0;background-repeat:no-repeat}
+.foto.croqui{background:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 170%22><defs><pattern id=%22g%22 width=%2210%22 height=%2210%22 patternUnits=%22userSpaceOnUse%22><path d=%22M10 0H0V10%22 fill=%22none%22 stroke=%22%231F3A6B%22 stroke-opacity=%22.09%22/></pattern></defs><rect width=%22300%22 height=%22170%22 fill=%22%23F4F2EA%22/><rect width=%22300%22 height=%22170%22 fill=%22url%28%23g%29%22/><g fill=%22none%22 stroke=%22%232A2A2A%22 stroke-width=%225%22 stroke-linejoin=%22miter%22><path d=%22M24 20H276V150H24Z%22/><path d=%22M150 20V70M150 100V150M24 92H100M126 92H150%22/></g><g fill=%22none%22 stroke=%22%231F3A6B%22 stroke-width=%221.6%22><path d=%22M88 56 C 110 40, 160 40, 212 56%22 stroke-dasharray=%225 3%22/><path d=%22M88 56 C 70 80, 60 110, 60 128%22 stroke-dasharray=%225 3%22/><path d=%22M212 56 C 230 80, 236 100, 240 128%22 stroke-dasharray=%225 3%22/><circle cx=%2288%22 cy=%2256%22 r=%229%22/><path d=%22M81.6 49.6l12.8 12.8M94.4 49.6L81.6 62.4%22/><circle cx=%22212%22 cy=%2256%22 r=%229%22/><path d=%22M205.6 49.6l12.8 12.8M218.4 49.6l-12.8 12.8%22/><circle cx=%22212%22 cy=%22118%22 r=%229%22/><path d=%22M205.6 111.6l12.8 12.8M218.4 111.6l-12.8 12.8%22/></g><g fill=%22%231F3A6B%22><path d=%22M54 128h12l-6 10z%22/><path d=%22M234 128h12l-6 10z%22/><circle cx=%22140%22 cy=%2236%22 r=%223.2%22/><circle cx=%22166%22 cy=%22110%22 r=%223.2%22/></g><g font-family=%22monospace%22 font-size=%229%22 fill=%22%231F3A6B%22><text x=%22100%22 y=%2252%22>a</text><text x=%22224%22 y=%2252%22>b</text><text x=%22224%22 y=%22114%22>b</text><text x=%22143%22 y=%2233%22>a</text><text x=%2268%22 y=%22146%22>2</text><text x=%22248%22 y=%22146%22>3</text></g></svg>") center/cover no-repeat}
 .foto.fachada{background:repeating-linear-gradient(90deg,transparent 0 14px,#3A4A55 14px 34px,transparent 34px 48px),repeating-linear-gradient(0deg,#C9C2B4 0 10px,transparent 10px 34px),linear-gradient(#D8D1C2,#8C8577)}
 .card h3{margin:0 0 10px;font-size:inherit}.card h3 .dymo{font-size:15px}
 .card p.desc{margin:0 0 14px;font-size:14px;line-height:1.55}
@@ -91,7 +93,7 @@ footer .wrap{padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;ju
 <div class="wrap">
 <a class="brand" href="./"><i aria-hidden="true"></i>IFB Elétrica</a>
 <span class="mono rotulo" style="color:var(--muted)">Prancha 01 — Salas de aula</span>
-<nav aria-label="Seções"><a href="#componentes">Componentes</a><a href="#acesso">Como acessar</a><a href="#contato">Contato</a></nav>
+<nav aria-label="Seções"><a href="#componentes">Componentes</a><a href="#ferramentas">Ferramentas</a><a href="#acesso">Como acessar</a><a href="#contato">Contato</a></nav>
 </div>
 </header>
 
@@ -112,6 +114,11 @@ footer .wrap{padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;ju
 <section id="componentes" aria-labelledby="t-comp">
 <h2 id="t-comp" class="sec"><span class="dymo" style="font-size:18px">Componentes</span></h2>
 <div class="grid" id="lista"><p class="aviso">Carregando componentes…</p></div>
+</section>
+
+<section id="ferramentas" aria-labelledby="t-ferr" style="margin-top:64px" hidden>
+<h2 id="t-ferr" class="sec"><span class="dymo" style="font-size:18px">Ferramentas</span></h2>
+<div class="grid ferr" id="ferr"></div>
 </section>
 
 <section id="acesso" aria-labelledby="t-acesso" style="margin:64px 0 72px">
@@ -155,10 +162,24 @@ footer .wrap{padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;ju
     if(c.plano&&c.plano.id){var p=el('a','plano','Plano de ensino — '+(c.plano.rotulo||''),a);p.href=PE+encodeURIComponent(c.plano.id);}
     return w;
   }
+  function ferramenta(t){
+    var url=seguro(t.url);if(!url)return null;
+    var w=el('div','lift'),a=el('article','card ativo',null,w);el('span','fita',null,a).setAttribute('aria-hidden','true');
+    var f=el('figure','polaroid',null,a);var foto=el('div','foto '+(/^(planta|solar|fachada|croqui)$/.test(t.capa)?t.capa:'croqui'),null,el('div','moldura',null,f));
+    foto.setAttribute('role','img');foto.setAttribute('aria-label',t.legenda||t.nome);el('figcaption',null,t.legenda||'',f);
+    var h=el('h3',null,null,a);el('span','dymo green',t.nome,h);
+    el('p','desc',t.descricao||'',a);
+    var ul=el('ul','salas',null,a),li=el('li',null,null,ul),sp=el('span',null,null,li);
+    el('strong',null,t.acesso||'Acesso',sp);sp.appendChild(document.createElement('br'));el('small',null,t.detalhe||'',sp);
+    var b=el('a','btn','Abrir app',li);b.href=url;b.setAttribute('aria-label','Abrir app: '+t.nome);
+    return w;
+  }
   fetch('turmas.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
     var cs=(d&&d.componentes)||[];lista.replaceChildren();
     cs.forEach(function(c){lista.appendChild(card(c));});
     document.getElementById('qtd').textContent=cs.length+(cs.length===1?' componente':' componentes');
+    var fs=((d&&d.ferramentas)||[]).map(ferramenta).filter(Boolean),fe=document.getElementById('ferr');
+    if(fs.length){fs.forEach(function(n){fe.appendChild(n);});document.getElementById('ferramentas').hidden=false;}
     if(d.links&&seguro(d.links.acervo))document.getElementById('acervo').href=d.links.acervo;
   }).catch(function(){
     lista.replaceChildren();var p=el('p','aviso','Não foi possível carregar os componentes agora. Atualize a página ou acesse o ',lista);
