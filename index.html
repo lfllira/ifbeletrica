@@ -35,28 +35,37 @@ a{color:var(--green)}a:hover{color:var(--ink2)}
 .cota i{width:1px;height:14px;background:var(--ink)}.cota b{flex:1;height:1px;background:var(--ink)}
 .cota span{font-size:11px}
 .hero p.lead{margin:0;font-size:19px;line-height:1.55;max-width:600px}
-.postit{position:relative;flex:1 1 280px;background:var(--postit);border-radius:2px;padding:26px 22px 20px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 14px 22px -12px rgba(120,90,0,.55);transform:rotate(1.2deg);color:var(--ink2)}
-.postit::before{content:"";position:absolute;top:-12px;left:40px;width:100px;height:24px;background:var(--tape);transform:rotate(-4deg)}
+.lift{position:relative;isolation:isolate}
+.lift::before,.lift::after{content:"";position:absolute;z-index:-1;bottom:14px;height:30px;border-radius:50%}
+.lift::after{right:12px;width:56%;box-shadow:0 16px 14px rgba(40,34,10,.26);transform:rotate(3deg) skewX(-7deg)}
+.lift::before{left:12px;width:42%;box-shadow:0 13px 12px rgba(40,34,10,.15);transform:rotate(-2.2deg)}
+.fita{position:absolute;top:-13px;z-index:2;width:104px;height:26px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 2px,rgba(255,255,255,0) 2px 6px),linear-gradient(180deg,rgba(238,222,180,.86),rgba(226,206,158,.80));clip-path:polygon(0 8%,4% 0,8% 10%,12% 2%,16% 8%,20% 0,100% 0,96% 14%,100% 28%,97% 44%,100% 60%,96% 76%,100% 92%,96% 100%,0 100%,4% 86%,0 72%,3% 56%,0 40%,4% 24%)}
+.hero>.lift-postit{flex:1 1 280px;transform:rotate(1.2deg)}
+.postit{position:relative;padding:30px 22px 26px;color:var(--ink2);border-radius:1px 1px 34px 2px / 1px 1px 6px 2px;background:radial-gradient(rgba(120,90,0,.035) 1px,transparent 1.2px) 0 0/3px 3px,linear-gradient(to top left,rgba(140,100,0,.13),rgba(140,100,0,0) 22%),linear-gradient(180deg,rgba(150,110,0,.10) 0,rgba(150,110,0,0) 22px),linear-gradient(172deg,#FFF3A6 0%,#FFE878 45%,#F8DC5E 100%);box-shadow:0 1px 1px rgba(90,70,0,.18),0 2px 3px rgba(90,70,0,.08)}
+.postit .fita{left:38px;transform:rotate(-4deg)}
 .postit h2{margin:0 0 8px;font-size:16px}.postit p{margin:0;font-size:14px;line-height:1.55}
 /* componentes */
 h2.sec{margin:0 0 30px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px 28px;align-items:start}
-.card{position:relative;background:#FFFFFE;border:1px solid var(--line);padding:26px 20px 22px;box-shadow:0 2px 6px rgba(28,43,33,.08),0 12px 24px rgba(28,43,33,.06)}
-.card:nth-child(3n+1){transform:rotate(-.6deg)}.card:nth-child(3n+2){transform:rotate(.5deg)}.card:nth-child(3n){transform:rotate(-.3deg)}
-.card::before{content:"";position:absolute;top:-11px;left:50%;width:92px;height:24px;margin-left:-46px;transform:rotate(-3deg);background:var(--tape)}
-.card.ativo::before{background:var(--yellow)}
-.polaroid{margin:0 0 18px;background:#fff;padding:8px 8px 30px;box-shadow:0 1px 4px rgba(0,0,0,.2);position:relative}
-.polaroid .foto{height:170px;box-shadow:inset 0 0 40px rgba(0,0,0,.38)}
+.lift:nth-child(3n+1){transform:rotate(-.6deg)}.lift:nth-child(3n+2){transform:rotate(.5deg)}.lift:nth-child(3n){transform:rotate(-.3deg)}
+.card{position:relative;padding:30px 20px 22px;border-radius:2px 2px 3px 3px;background:radial-gradient(rgba(60,50,30,.025) 1px,transparent 1.3px) 0 0/4px 4px,radial-gradient(rgba(60,50,30,.025) 1px,transparent 1.3px) 2px 2px/5px 5px,linear-gradient(to top left,rgba(70,60,40,.06),rgba(70,60,40,0) 30%),linear-gradient(178deg,#FFFFFD 0%,#FCFBF7 60%,#F8F6F0 100%);box-shadow:0 0 0 1px rgba(28,43,33,.07),0 1px 1px rgba(28,43,33,.10),0 3px 6px rgba(28,43,33,.06)}
+.card .fita{left:50%;margin-left:-52px;height:28px;top:-14px;transform:rotate(-3deg)}
+.card.ativo .fita{background:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 2px,rgba(255,255,255,0) 2px 6px),linear-gradient(180deg,rgba(248,204,80,.90),rgba(236,186,52,.86))}
+.polaroid{position:relative;margin:0 0 20px;padding:9px 9px 32px;background:linear-gradient(180deg,#FFFFFF,#F7F6F1);box-shadow:0 0 0 1px rgba(0,0,0,.04),0 1px 1px rgba(0,0,0,.12),0 4px 8px rgba(0,0,0,.10),0 10px 18px -8px rgba(0,0,0,.18)}
+.lift:nth-child(odd) .polaroid{transform:rotate(-1.2deg)}.lift:nth-child(even) .polaroid{transform:rotate(1deg)}
+.polaroid .moldura{position:relative;overflow:hidden}
+.polaroid .moldura::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px) 0 0/3px 3px,linear-gradient(125deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 38%),radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.32) 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),inset 0 1px 3px rgba(0,0,0,.35)}
+.polaroid .foto{height:170px}
 .card:not(.ativo) .foto{filter:grayscale(1)}
-.polaroid figcaption{position:absolute;bottom:7px;left:10px;font-family:"Geist Mono",monospace;font-size:12px;color:var(--muted)}
+.polaroid figcaption{position:absolute;bottom:8px;left:11px;font-family:"Geist Mono",monospace;font-size:12px;color:var(--muted)}
 .foto.planta{background:repeating-linear-gradient(0deg,rgba(255,255,255,.22) 0 1px,transparent 1px 18px),repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1px,transparent 1px 18px),linear-gradient(90deg,transparent 30%,#F4F1EA 30% 32%,transparent 32% 64%,#F4F1EA 64% 66%,transparent 66%),linear-gradient(0deg,transparent 48%,#F4F1EA 48% 51%,transparent 51%),linear-gradient(160deg,#5D86A6,#22405A)}
 .foto.solar{background:radial-gradient(circle at 80% 24%,#FFF6D8 0 8%,#F6C443 8.5% 10%,transparent 11%),repeating-linear-gradient(0deg,rgba(255,255,255,.55) 0 1px,transparent 1px 15px),repeating-linear-gradient(90deg,#1E2C3E 0 28px,#C9D3DC 28px 31px),linear-gradient(#7FA6C4,#DCE6EC);background-size:100% 100%,100% 48%,100% 48%,100% 100%;background-position:0 0,0 100%,0 100%,0 0;background-repeat:no-repeat}
 .foto.fachada{background:repeating-linear-gradient(90deg,transparent 0 14px,#3A4A55 14px 34px,transparent 34px 48px),repeating-linear-gradient(0deg,#C9C2B4 0 10px,transparent 10px 34px),linear-gradient(#D8D1C2,#8C8577)}
 .card h3{margin:0 0 10px;font-size:inherit}.card h3 .dymo{font-size:15px}
 .card p.desc{margin:0 0 14px;font-size:14px;line-height:1.55}
 .salas{margin:0 0 16px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
-.salas li{border:1.5px solid var(--ink2);padding:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-.salas li.prep{border-style:dashed;border-color:var(--muted)}
+.salas li{border:1.5px solid var(--ink2);background:rgba(255,255,255,.7);box-shadow:2px 2px 0 rgba(28,43,33,.10);padding:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.salas li.prep{border-style:dashed;border-color:var(--muted);background:transparent;box-shadow:none}
 .salas li span{font-size:14px;color:var(--ink2);line-height:1.35}.salas li small{font-size:14px;color:var(--muted)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;font:600 14px Geist,system-ui,sans-serif;color:#fff;background:var(--green);border-radius:4px;text-decoration:none}
 .btn:hover{background:var(--ink2);color:#fff}
@@ -71,7 +80,7 @@ h2.sec{margin:0 0 30px}
 footer{border-top:1px solid var(--ink);background:#fff}
 footer .wrap{padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;font-size:14px}
 .aviso{font-size:15px;background:#FFFFFE;border:1px dashed var(--muted);padding:16px 18px}
-@media (max-width:640px){.rotulo{display:none}.card,.postit{transform:none!important}.hero{padding-top:32px}}
+@media (max-width:640px){.rotulo{display:none}.lift,.polaroid{transform:none!important}.hero{padding-top:32px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -93,10 +102,10 @@ footer .wrap{padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;ju
 <div class="cota" aria-hidden="true"><i></i><b></b><span class="mono" id="qtd">Componentes</span><b></b><i></i></div>
 <p class="lead">Salas de aula on-line do Prof. Lucas Lira. Escolha o componente e entre na sala da sua turma: materiais, cronograma, avaliações e entregas em um só lugar.</p>
 </div>
-<aside class="postit">
+<div class="lift lift-postit"><aside class="postit"><span class="fita" aria-hidden="true"></span>
 <h2>Primeiro acesso?</h2>
 <p>Entre com sua conta Google e escolha a sua turma. Se o link não abrir, use uma janela anônima ou saia das outras contas Google.</p>
-</aside>
+</aside></div>
 </section>
 
 <section id="componentes" aria-labelledby="t-comp">
@@ -130,8 +139,8 @@ footer .wrap{padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;ju
   function seguro(u){return /^https:\/\//.test(String(u||''))?String(u):'';}
   function card(c){
     var salas=(c.salas||[]),ativo=salas.some(function(s){return seguro(s.url);});
-    var a=el('article','card'+(ativo?' ativo':''));
-    var f=el('figure','polaroid',null,a);var foto=el('div','foto '+(/^(planta|solar|fachada)$/.test(c.capa)?c.capa:'planta'),null,f);
+    var w=el('div','lift'),a=el('article','card'+(ativo?' ativo':''),null,w);el('span','fita',null,a).setAttribute('aria-hidden','true');
+    var f=el('figure','polaroid',null,a);var foto=el('div','foto '+(/^(planta|solar|fachada)$/.test(c.capa)?c.capa:'planta'),null,el('div','moldura',null,f));
     foto.setAttribute('role','img');foto.setAttribute('aria-label',c.legenda||c.nome);el('figcaption',null,c.legenda||'',f);
     var h=el('h3',null,null,a);el('span','dymo'+(ativo?' green':''),c.nome,h);
     el('p','desc',c.descricao||'',a);
@@ -143,7 +152,7 @@ footer .wrap{padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;ju
       else if(mat){var g=el('a','btn ghost','Material atual',li);g.href=mat;g.setAttribute('aria-label','Material atual: '+c.nome);}
     });
     if(c.plano&&c.plano.id){var p=el('a','plano','Plano de ensino — '+(c.plano.rotulo||''),a);p.href=PE+encodeURIComponent(c.plano.id);}
-    return a;
+    return w;
   }
   fetch('turmas.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
     var cs=(d&&d.componentes)||[];lista.replaceChildren();
