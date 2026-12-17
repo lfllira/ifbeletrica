@@ -1,0 +1,44 @@
+{
+  "semestre": "2026/2",
+  "componentes": [
+    {
+      "id": "instalacoes-eletricas",
+      "nome": "Instalações Elétricas",
+      "descricao": "Circuitos, previsão de carga, simbologia, dimensionamento de condutores e disjuntores e projeto elétrico predial (NBR 5410).",
+      "capa": "planta",
+      "legenda": "projeto elétrico predial",
+      "plano": { "id": "subsequente", "rotulo": "Subsequente 2026/2" },
+      "salas": [
+        { "nome": "Turmas regulares", "turmas": "Subsequente e PROEJA", "url": "https://script.google.com/macros/s/AKfycbwydTSFZZlu9bPCGecrYNS2hqeXtiT1-S_HKUPROcdbbwEDkrZ5qfWTSORucXjT8-c/exec" },
+        { "nome": "Dependência", "turmas": "Subsequente e PROEJA", "url": "https://script.google.com/macros/s/AKfycbzc57SqtVKr8mdeoddKq8lTiefV2sx3b2z3lZPBZllXoWO3MuST8zN6sLehc0MbFhTxyw/exec" }
+      ]
+    },
+    {
+      "id": "fotovoltaico",
+      "nome": "Fotovoltaico",
+      "descricao": "Instalações fotovoltaicas prediais: dimensionamento, projeto de sistemas conectados à rede, pedido de conexão e sistemas híbridos.",
+      "capa": "solar",
+      "legenda": "sistema conectado à rede",
+      "plano": { "id": "fotovoltaico", "rotulo": "FIC 2026/2" },
+      "salas": [
+        { "nome": "Curso FIC", "turmas": "Sala em preparação", "material": "https://sites.google.com/view/eng-sustentavel/ifb/instala%C3%A7%C3%B5es-fotovoltaicas-prediais" }
+      ]
+    },
+    {
+      "id": "projeto-integrador",
+      "nome": "Projeto Integrador",
+      "descricao": "PROEJA 5: conversão de edificações ociosas em habitação de interesse social.",
+      "capa": "fachada",
+      "legenda": "edificação ociosa",
+      "plano": { "id": "proeja-pi5", "rotulo": "PROEJA PI5 2026/2" },
+      "salas": [
+        { "nome": "PROEJA — Módulo 5", "turmas": "Sala em preparação", "material": "https://sites.google.com/view/eng-sustentavel/ifb/proeja-5-projeto-integrador" }
+      ]
+    }
+  ],
+  "links": {
+    "planos": "https://lfllira.github.io/PE_IFB/",
+    "acervo": "https://sites.google.com/view/eng-sustentavel/ifb",
+    "contato": "lucas.lira@ifb.edu.br"
+  }
+}

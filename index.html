@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IFB Elétrica — Aulas do Prof. Lucas Lira</title>
+<meta name="description" content="Salas de aula on-line do Prof. Lucas Lira (IFB Campus Samambaia): Instalações Elétricas, Fotovoltaico e Projeto Integrador.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23237A33'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12201A;--ink2:#1C2B21;--body:#3F4A44;--muted:#5E6862;--green:#237A33;--line:#D9DED6;--postit:#FFE878;--tape:rgba(236,214,160,.9);--yellow:#F6C443}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--body);font-family:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;overflow-x:clip}
+a{color:var(--green)}a:hover{color:var(--ink2)}
+.board{min-height:100vh;background-color:#fff;background-image:linear-gradient(rgba(47,158,65,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(47,158,65,.13) 1px,transparent 1px),linear-gradient(rgba(47,158,65,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(47,158,65,.06) 1px,transparent 1px);background-size:100px 100px,100px 100px,10px 10px,10px 10px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.dymo{display:inline-block;background:var(--ink2);color:#fff;font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:13px;line-height:1.35;text-transform:uppercase;letter-spacing:.09em;padding:4px 10px;border-radius:3px;text-shadow:0 1px 0 rgba(0,0,0,.6),0 -1px 0 rgba(255,255,255,.18)}
+.dymo.green{background:var(--green)}
+/* cabeçalho */
+.top{background:#fff;border-bottom:1px solid var(--ink)}
+.top .wrap{padding-top:18px;padding-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:17px;letter-spacing:-.01em;color:var(--ink)}
+.brand i{width:14px;height:14px;background:var(--green);display:inline-block}
+.top nav{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;font-weight:500}
+.top nav a{color:var(--ink);text-decoration:none}.top nav a:hover{color:var(--green)}
+/* abertura */
+.hero{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;padding:48px 0 56px}
+.hero>div{flex:999 1 560px;min-width:0}
+.hero h1{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.1;font-weight:600;color:var(--ink2);letter-spacing:-.01em}
+.cota{display:flex;align-items:center;gap:12px;margin:28px 0 22px;max-width:600px;color:var(--ink)}
+.cota i{width:1px;height:14px;background:var(--ink)}.cota b{flex:1;height:1px;background:var(--ink)}
+.cota span{font-size:11px}
+.hero p.lead{margin:0;font-size:19px;line-height:1.55;max-width:600px}
+.postit{position:relative;flex:1 1 280px;background:var(--postit);border-radius:2px;padding:26px 22px 20px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 14px 22px -12px rgba(120,90,0,.55);transform:rotate(1.2deg);color:var(--ink2)}
+.postit::before{content:"";position:absolute;top:-12px;left:40px;width:100px;height:24px;background:var(--tape);transform:rotate(-4deg)}
+.postit h2{margin:0 0 8px;font-size:16px}.postit p{margin:0;font-size:14px;line-height:1.55}
+/* componentes */
+h2.sec{margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px 28px;align-items:start}
+.card{position:relative;background:#FFFFFE;border:1px solid var(--line);padding:26px 20px 22px;box-shadow:0 2px 6px rgba(28,43,33,.08),0 12px 24px rgba(28,43,33,.06)}
+.card:nth-child(3n+1){transform:rotate(-.6deg)}.card:nth-child(3n+2){transform:rotate(.5deg)}.card:nth-child(3n){transform:rotate(-.3deg)}
+.card::before{content:"";position:absolute;top:-11px;left:50%;width:92px;height:24px;margin-left:-46px;transform:rotate(-3deg);background:var(--tape)}
+.card.ativo::before{background:var(--yellow)}
+.polaroid{margin:0 0 18px;background:#fff;padding:8px 8px 30px;box-shadow:0 1px 4px rgba(0,0,0,.2);position:relative}
+.polaroid .foto{height:170px;box-shadow:inset 0 0 40px rgba(0,0,0,.38)}
+.card:not(.ativo) .foto{filter:grayscale(1)}
+.polaroid figcaption{position:absolute;bottom:7px;left:10px;font-family:"Geist Mono",monospace;font-size:12px;color:var(--muted)}
+.foto.planta{background:repeating-linear-gradient(0deg,rgba(255,255,255,.22) 0 1px,transparent 1px 18px),repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1px,transparent 1px 18px),linear-gradient(90deg,transparent 30%,#F4F1EA 30% 32%,transparent 32% 64%,#F4F1EA 64% 66%,transparent 66%),linear-gradient(0deg,transparent 48%,#F4F1EA 48% 51%,transparent 51%),linear-gradient(160deg,#5D86A6,#22405A)}
+.foto.solar{background:radial-gradient(circle at 80% 24%,#FFF6D8 0 8%,#F6C443 8.5% 10%,transparent 11%),repeating-linear-gradient(0deg,rgba(255,255,255,.55) 0 1px,transparent 1px 15px),repeating-linear-gradient(90deg,#1E2C3E 0 28px,#C9D3DC 28px 31px),linear-gradient(#7FA6C4,#DCE6EC);background-size:100% 100%,100% 48%,100% 48%,100% 100%;background-position:0 0,0 100%,0 100%,0 0;background-repeat:no-repeat}
+.foto.fachada{background:repeating-linear-gradient(90deg,transparent 0 14px,#3A4A55 14px 34px,transparent 34px 48px),repeating-linear-gradient(0deg,#C9C2B4 0 10px,transparent 10px 34px),linear-gradient(#D8D1C2,#8C8577)}
+.card h3{margin:0 0 10px;font-size:inherit}.card h3 .dymo{font-size:15px}
+.card p.desc{margin:0 0 14px;font-size:14px;line-height:1.55}
+.salas{margin:0 0 16px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.salas li{border:1.5px solid var(--ink2);padding:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.salas li.prep{border-style:dashed;border-color:var(--muted)}
+.salas li span{font-size:14px;color:var(--ink2);line-height:1.35}.salas li small{font-size:14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;font:600 14px Geist,system-ui,sans-serif;color:#fff;background:var(--green);border-radius:4px;text-decoration:none}
+.btn:hover{background:var(--ink2);color:#fff}
+.btn.ghost{background:#FFFFFE;color:var(--ink2);border:1.5px solid var(--ink2)}.btn.ghost:hover{background:var(--ink2);color:#fff}
+.plano{font-size:14px;font-weight:600}
+/* acesso */
+.passos{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.passos li{background:#FFFFFE;border:1px solid var(--line);padding:18px 20px;display:flex;gap:14px;align-items:flex-start;font-size:14px;line-height:1.55}
+.passos b.n{font-family:"Geist Mono",monospace;font-size:22px;font-weight:500;color:var(--green);line-height:1}
+.passos strong{color:var(--ink2)}
+/* rodapé */
+footer{border-top:1px solid var(--ink);background:#fff}
+footer .wrap{padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;font-size:14px}
+.aviso{font-size:15px;background:#FFFFFE;border:1px dashed var(--muted);padding:16px 18px}
+@media (max-width:640px){.rotulo{display:none}.card,.postit{transform:none!important}.hero{padding-top:32px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="board">
+<header class="top">
+<div class="wrap">
+<a class="brand" href="./"><i aria-hidden="true"></i>IFB Elétrica</a>
+<span class="mono rotulo" style="color:var(--muted)">Prancha 01 — Salas de aula</span>
+<nav aria-label="Seções"><a href="#componentes">Componentes</a><a href="#acesso">Como acessar</a><a href="#contato">Contato</a></nav>
+</div>
+</header>
+
+<main class="wrap">
+<section class="hero">
+<div>
+<p class="mono" style="margin:0 0 14px;color:var(--muted)">IFB · Campus Samambaia · Cursos técnicos</p>
+<h1>Aulas do Prof. Lucas Lira</h1>
+<div class="cota" aria-hidden="true"><i></i><b></b><span class="mono" id="qtd">Componentes</span><b></b><i></i></div>
+<p class="lead">Salas de aula on-line do Prof. Lucas Lira. Escolha o componente e entre na sala da sua turma: materiais, cronograma, avaliações e entregas em um só lugar.</p>
+</div>
+<aside class="postit">
+<h2>Primeiro acesso?</h2>
+<p>Entre com sua conta Google e escolha a sua turma. Se o link não abrir, use uma janela anônima ou saia das outras contas Google.</p>
+</aside>
+</section>
+
+<section id="componentes" aria-labelledby="t-comp">
+<h2 id="t-comp" class="sec"><span class="dymo" style="font-size:18px">Componentes</span></h2>
+<div class="grid" id="lista"><p class="aviso">Carregando componentes…</p></div>
+</section>
+
+<section id="acesso" aria-labelledby="t-acesso" style="margin:64px 0 72px">
+<h2 id="t-acesso" class="sec" style="margin-bottom:24px"><span class="dymo" style="font-size:18px">Como acessar a sala</span></h2>
+<ol class="passos">
+<li><b class="n">01</b><span><strong>Escolha o componente</strong><br>Clique em "Entrar na sala" na turma em que você está matriculado.</span></li>
+<li><b class="n">02</b><span><strong>Entre com o Google</strong><br>No primeiro acesso, informe a sua turma. Depois, o portal lembra de você.</span></li>
+<li><b class="n">03</b><span><strong>Acompanhe a prancheta</strong><br>Materiais, próximos encontros, datas de avaliação e entregas ficam na sua sala.</span></li>
+</ol>
+</section>
+</main>
+
+<footer id="contato">
+<div class="wrap">
+<span>Prof. Dr. Lucas Fernandes de Lima Lira · IFB Campus Samambaia · <a href="mailto:lucas.lira@ifb.edu.br">lucas.lira@ifb.edu.br</a></span>
+<span><a href="https://lfllira.github.io/PE_IFB/">Planos de ensino</a> · <a id="acervo" href="https://sites.google.com/view/eng-sustentavel/ifb">Acervo das turmas anteriores</a></span>
+</div>
+</footer>
+</div>
+
+<script>
+(function(){
+  var PE='https://lfllira.github.io/PE_IFB/#';
+  var lista=document.getElementById('lista');
+  function el(tag,cls,text,parent){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;if(parent)parent.appendChild(n);return n;}
+  function seguro(u){return /^https:\/\//.test(String(u||''))?String(u):'';}
+  function card(c){
+    var salas=(c.salas||[]),ativo=salas.some(function(s){return seguro(s.url);});
+    var a=el('article','card'+(ativo?' ativo':''));
+    var f=el('figure','polaroid',null,a);var foto=el('div','foto '+(/^(planta|solar|fachada)$/.test(c.capa)?c.capa:'planta'),null,f);
+    foto.setAttribute('role','img');foto.setAttribute('aria-label',c.legenda||c.nome);el('figcaption',null,c.legenda||'',f);
+    var h=el('h3',null,null,a);el('span','dymo'+(ativo?' green':''),c.nome,h);
+    el('p','desc',c.descricao||'',a);
+    var ul=el('ul','salas',null,a);
+    salas.forEach(function(s){
+      var url=seguro(s.url),mat=seguro(s.material),li=el('li',url?'':'prep',null,ul),sp=el('span',null,null,li);
+      el('strong',null,s.nome,sp);sp.appendChild(document.createElement('br'));el('small',null,s.turmas||'',sp);
+      if(url){var b=el('a','btn','Entrar na sala',li);b.href=url;b.setAttribute('aria-label','Entrar na sala: '+c.nome+' — '+s.nome);}
+      else if(mat){var g=el('a','btn ghost','Material atual',li);g.href=mat;g.setAttribute('aria-label','Material atual: '+c.nome);}
+    });
+    if(c.plano&&c.plano.id){var p=el('a','plano','Plano de ensino — '+(c.plano.rotulo||''),a);p.href=PE+encodeURIComponent(c.plano.id);}
+    return a;
+  }
+  fetch('turmas.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+    var cs=(d&&d.componentes)||[];lista.replaceChildren();
+    cs.forEach(function(c){lista.appendChild(card(c));});
+    document.getElementById('qtd').textContent=cs.length+(cs.length===1?' componente':' componentes');
+    if(d.links&&seguro(d.links.acervo))document.getElementById('acervo').href=d.links.acervo;
+  }).catch(function(){
+    lista.replaceChildren();var p=el('p','aviso','Não foi possível carregar os componentes agora. Atualize a página ou acesse o ',lista);
+    var a=el('a',null,'acervo das turmas',p);a.href='https://sites.google.com/view/eng-sustentavel/ifb';p.appendChild(document.createTextNode('.'));
+  });
+})();
+</script>
+</body>
+</html>
