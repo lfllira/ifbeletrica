@@ -44,6 +44,7 @@ a{color:var(--green)}a:hover{color:var(--ink2)}
 .postit{position:relative;padding:30px 22px 26px;color:var(--ink2);border-radius:1px 1px 34px 2px / 1px 1px 6px 2px;background:radial-gradient(rgba(120,90,0,.035) 1px,transparent 1.2px) 0 0/3px 3px,linear-gradient(to top left,rgba(140,100,0,.13),rgba(140,100,0,0) 22%),linear-gradient(180deg,rgba(150,110,0,.10) 0,rgba(150,110,0,0) 22px),linear-gradient(172deg,#FFF3A6 0%,#FFE878 45%,#F8DC5E 100%);box-shadow:0 1px 1px rgba(90,70,0,.18),0 2px 3px rgba(90,70,0,.08)}
 .postit .fita{left:38px;transform:rotate(-4deg)}
 .postit h2{margin:0 0 8px;font-size:16px}.postit p{margin:0;font-size:14px;line-height:1.55}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* componentes */
 h2.sec{margin:0 0 30px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px 28px;align-items:start}
@@ -98,7 +99,7 @@ footer .wrap{padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;ju
 <section class="hero">
 <div>
 <p class="mono" style="margin:0 0 14px;color:var(--muted)">IFB · Campus Samambaia · Cursos técnicos</p>
-<h1>Aulas do Prof. Lucas Lira</h1>
+<h1 class="sr">IFB Elétrica — salas de aula do Prof. Lucas Lira</h1>
 <div class="cota" aria-hidden="true"><i></i><b></b><span class="mono" id="qtd">Componentes</span><b></b><i></i></div>
 <p class="lead">Salas de aula on-line do Prof. Lucas Lira. Escolha o componente e entre na sala da sua turma: materiais, cronograma, avaliações e entregas em um só lugar.</p>
 </div>
