@@ -1,4 +1,4 @@
-"""Logo Prancheta (conceito A2): prancheta verde cuja folha é um painel solar.
+"""Logo IFB Elétrica: sol, painel solar e plugue (substitui a prancheta A2 em 17/12/2026).
 Gera ícone e assinatura horizontal em SVG (texto convertido em curvas) e PNG."""
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -21,23 +21,29 @@ def text_path(font_file, text, size, x, y, spacing=0.0):
         cx += gs[g].width * s + spacing
     return ' '.join(out), cx - spacing - x
 
-def icon(x=0, y=0, k=1.0, clip_stroke=True):
-    """Ícone em caixa 64×64: prancheta verde; a folha é um painel solar (células em
-    retrato, levemente inclinadas) com uma célula vermelha."""
-    px, py, pw, ph = 13, 18, 38, 38
-    cols, rows, m, gap = 4, 3, 3.2, 1.6
-    cw, ch = (pw - 2*m - (cols-1)*gap) / cols, (ph - 2*m - (rows-1)*gap) / rows
-    cells = []
-    for r in range(rows):
-        for c in range(cols):
-            fill = RED if (r, c) == (0, 3) else WHITE
-            cells.append(f'<rect x="{px+m+c*(cw+gap):.2f}" y="{py+m+r*(ch+gap):.2f}" width="{cw:.2f}" height="{ch:.2f}" rx="0.5" fill="{fill}"/>')
-    cx, cy = px + pw/2, py + ph/2
-    panel = (f'<g transform="translate({cx} {cy}) skewX(-9) translate({-cx} {-cy})">'
-             f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="2" fill="{INK}"/>' + ''.join(cells) + '</g>')
-    clip = f'<rect x="21" y="3" width="22" height="12" rx="3.5" fill="{INK}"/><rect x="28" y="6.5" width="8" height="3" rx="1.5" fill="{GREEN}"/>'
-    return (f'<g transform="translate({x} {y}) scale({k})">'
-            f'<rect x="5" y="9" width="54" height="53" rx="9" fill="{GREEN}"/>' + panel + clip + '</g>')
+def icon(x=0, y=0, k=1.0, dark=False):
+    """Ícone em caixa 64×64: sol vermelho, painel solar verde inclinado (3×3) e cabo com plugue."""
+    import math
+    st = WHITE if dark else GREEN
+    p = []
+    cx, cy, r = 17, 15, 7.2
+    p.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{RED}"/>')
+    for a in (180, 225, 270, 315, 135):
+        t = math.radians(a)
+        p.append(f'<line x1="{cx+math.cos(t)*(r+3):.2f}" y1="{cy+math.sin(t)*(r+3):.2f}" x2="{cx+math.cos(t)*(r+7):.2f}" y2="{cy+math.sin(t)*(r+7):.2f}" stroke="{st}" stroke-width="2.6" stroke-linecap="round"/>')
+    ox, oy, w, h, sk, gap = 24, 22, 32, 24, -10, 1.8
+    cw, ch = (w-2*gap)/3, (h-2*gap)/3
+    P = lambda u, v: (ox+u+sk*v/h, oy+v)
+    for i in range(3):
+        for j in range(3):
+            u0, v0 = j*(cw+gap), i*(ch+gap)
+            pts = [P(u0, v0), P(u0+cw, v0), P(u0+cw, v0+ch), P(u0, v0+ch)]
+            p.append('<polygon points="' + ' '.join(f'{X:.2f},{Y:.2f}' for X, Y in pts) + f'" fill="{GREEN}" stroke="{GREEN}" stroke-width="0.8" stroke-linejoin="round"/>')
+    bx, by = P(w/2, h)
+    p.append(f'<path d="M{bx:.2f} {by+1:.2f} V50.5" stroke="{GREEN}" stroke-width="3.2" stroke-linecap="round"/>')
+    p.append(f'<path d="M{bx:.2f} 50 C{bx:.2f} 56.5 {bx+4:.2f} 57 {bx+9:.2f} 57 H44" fill="none" stroke="{st}" stroke-width="2.6" stroke-linecap="round"/>')
+    p.append(f'<rect x="44" y="52" width="9" height="9" rx="2.2" fill="{st}"/><rect x="52" y="53.6" width="5.5" height="2" rx="1" fill="{st}"/><rect x="52" y="57.4" width="5.5" height="2" rx="1" fill="{st}"/>')
+    return f'<g transform="translate({x} {y}) scale({k})">' + ''.join(p) + '</g>'
 
 def svg(w, h, body, title):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img">'
@@ -45,17 +51,17 @@ def svg(w, h, body, title):
 
 os.makedirs('out', exist_ok=True)
 files = {}
-files['prancheta-icone.svg'] = svg(64, 64, icon(), 'Prancheta')
+files['prancheta-icone.svg'] = svg(64, 64, icon(), 'IFB Elétrica')
 
 def lockup(dark=False):
-    word, ww = text_path(FS+'archivo-narrow/files/archivo-narrow-latin-700-normal.woff2', 'PRANCHETA', 44, 84, 47, 2.2)
-    sub, sw = text_path(FS+'geist-sans/files/geist-sans-latin-500-normal.woff2', 'IFB · cursos de energia', 15.5, 85, 70)
+    word, ww = text_path(FS+'archivo-narrow/files/archivo-narrow-latin-700-normal.woff2', 'IFB ELÉTRICA', 44, 84, 47, 2.2)
+    sub, sw = text_path(FS+'geist-sans/files/geist-sans-latin-500-normal.woff2', 'cursos de energia · Campus Samambaia', 15.5, 85, 70)
     W = int(84 + max(ww, sw) + 6)
     tc, sc = (WHITE, '#C9D3CC') if dark else (INK, MUTED)
-    body = icon(0, 6) + f'<path d="{word}" fill="{tc}"/><path d="{sub}" fill="{sc}"/>'
+    body = icon(0, 6, dark=dark) + f'<path d="{word}" fill="{tc}"/><path d="{sub}" fill="{sc}"/>'
     return W, body
-W, b = lockup(); files['prancheta-horizontal.svg'] = svg(W, 76, b, 'Prancheta · IFB · cursos de energia')
-W2, b2 = lockup(True); files['prancheta-horizontal-fundo-escuro.svg'] = svg(W2, 76, b2, 'Prancheta · IFB · cursos de energia')
+W, b = lockup(); files['prancheta-horizontal.svg'] = svg(W, 76, b, 'IFB Elétrica · cursos de energia')
+W2, b2 = lockup(True); files['prancheta-horizontal-fundo-escuro.svg'] = svg(W2, 76, b2, 'IFB Elétrica · cursos de energia')
 
 for n, s in files.items():
     open('out/' + n, 'w').write(s)
