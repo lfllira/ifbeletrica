@@ -24,3 +24,9 @@ planilha-modelo e pelo procedimento `NOVA_TURMA.md` do repositório `lfllira/lms
 
 ## Domínio
 `ifbeletrica.com.br` aponta para o GitHub Pages deste repositório (arquivo `CNAME` e DNS no registro do domínio).
+
+## Marca
+`img/marca/`: logo Prancheta (prancheta verde com painel solar; cores do IFB). Ícone em SVG e PNG
+(512, 192, 180 para Apple, 32 para favicon) e assinatura horizontal (fundo claro e escuro), com o
+texto convertido em curvas. `build_logo.py` gera todos os arquivos. Os sites em Apps Script usam
+`https://ifbeletrica.com.br/img/marca/prancheta-icone-192.png` na propriedade `LMS_LOGO_URL`.
